@@ -3,7 +3,7 @@ layout: page
 title: PRiSMA, Recidivism Risk Prediction for Pretrial Detention
 description: XGBoost risk models (AUC 0.77-0.89) built at the Attorney General of Colombia on 994K criminal events, supporting prosecutors' pretrial detention decisions
 img: assets/img/Prisma.png
-importance: 6
+importance: 8
 category: work
 tags: [ml, research]
 year: 2024
@@ -13,7 +13,7 @@ year: 2024
 
 **PRiSMA** (Risk Profile for Recidivism for pretrial measures) is an ML-powered risk assessment tool built at the Attorney General's Office of Colombia to support prosecutors deciding on ~230,000 pretrial detention requests each year. Decisions were being made with incomplete, non-uniform information: 54.3% of low-risk defendants were requested for detention while 39.3% of high-risk defendants were not, with decisions heavily weighted toward current offense severity over criminal history patterns.
 
-The full methodology is documented in the [technical paper (PDF)]({{ '/assets/pdf/Prisma Paper VEng.pdf' | relative_url }}).
+The full methodology is documented in the [technical paper (PDF)]({{ '/assets/pdf/Prisma Paper VEng.pdf' | relative_url }}). In 2026 I re-estimated it on newly linked court and prosecutor data: see [Colombian Justice System Data Infrastructure]({{ '/projects/12_project/' | relative_url }}).
 
 ## What It Does
 

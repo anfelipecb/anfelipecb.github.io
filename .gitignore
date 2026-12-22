@@ -24,3 +24,10 @@ test-results/
 
 # Playwright review screenshots (session artifacts)
 /review-*.png
+
+# Secrets for the ask-me API (chat-api/). Never commit API keys.
+.env
+.env.*
+!.env.example
+chat-api/node_modules/
+.vercel

@@ -1,0 +1,16 @@
+---
+label: Projects · AI systems
+url: /projects/
+---
+
+## delib-committee | AI-Augmented Deliberative Committee (multi-agent LLM)
+Project page: /projects/4_project/. A multi-agent system (Python, Anthropic SDK, Claude Opus and Haiku) that evaluates Chicago stadium and urban development proposals. It combines 7 expert AI jurors (urban planner, economist, environmental scientist, public health expert, transportation specialist, community organizer, fiscal analyst) with 8 community stakeholder personas grounded in American Community Survey 2022 census demographics. A 3-round protocol: individual scoring on impact, fiscal responsibility, and environmental sustainability (1 to 10), deliberation on divergent views, then consensus and recommendations. Structured JSON outputs with fallback parsing and score-consistency checks across rounds; Streamlit interface, Docker, pytest. Submitted to the HPIC AI Challenge. Public repo and live Streamlit demo.
+
+## adversarial-committees | Adversarial AI Committees for competency development
+Project page: /projects/5_project/. AI Agents course final project. Personalized adversarial AI committees matched to weaknesses in student thesis memos across 6 competency dimensions (argument structure, evidence quality, methodological rigor, theoretical grounding, reflexivity, receptivity). Three conditions compared: single agent, random committee, and prescribed committee matched to the weakest competencies. Model: Qwen2.5-7B quantized to 4 bits with bitsandbytes, run locally, with sentence-transformers embeddings plus PCA and clustering to map competency gaps. Data: 345 weekly memos from 41 student authors. Result: prescribed committees achieved a 4.15-point improvement in methodological reasoning scores over the single-agent baseline, and persona matching reduced mechanical reliance on feedback by 23%.
+
+## grove-app | Grove: ADHD-aware goal and task app
+Project page: /projects/8_project/. Solo-built production app (2026), live on Vercel, public repo. It helps users turn vague intentions into small, actionable tasks. Features: an AI Coach (Groq-powered) that decomposes messy goals into structured tasks, a Today view of prioritized tasks, and a Community layer for shared goals. Architecture: pnpm TypeScript monorepo with a Next.js 14 frontend (App Router, Tailwind, Clerk auth, dnd-kit, Zod) on Vercel, a Node.js TypeScript worker on Railway, and Supabase Postgres with 5+ migrations, row-level security, and realtime subscriptions. Playwright end-to-end tests including production smoke tests; Husky git hooks.
+
+## agents4good | Agents4Good: UChicago community on agentic AI
+Project page: /projects/9_project/. Founded in March 2026 as a student-led, peer-driven community at the University of Chicago for hands-on experimentation with agentic AI: lightning talks, shared workflows, and practical evaluation of tools such as Claude Code, the Claude Agent SDK, Cursor, custom agents, and Hugging Face. Andrés coordinates logistics and built the landing site (Next.js on Vercel); content comes from rotating members. Example session: AI Agents for Job Applications (April 2026). Designed to coexist and collaborate with other student groups.

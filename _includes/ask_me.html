@@ -1,0 +1,15 @@
+{%- comment -%}
+  "Ask me anything" launcher. Endpoint config lives under `ask_me` in _config.yml;
+  nothing renders until an endpoint exists for the current environment.
+{%- endcomment -%}
+{%- if site.ask_me.enabled -%}
+  {%- if jekyll.environment == "production" -%}
+    {%- assign ask_endpoint = site.ask_me.endpoint -%}
+  {%- else -%}
+    {%- assign ask_endpoint = site.ask_me.dev_endpoint -%}
+  {%- endif -%}
+  {%- if ask_endpoint and ask_endpoint != "" %}
+    <div id="ask-me" data-name="{{ site.ask_me.name | default: 'Azul-I' | escape }}" data-endpoint="{{ ask_endpoint }}" data-baseurl="{{ site.baseurl }}"></div>
+    <script defer src="{{ '/assets/js/ask-me.js' | relative_url | bust_file_cache }}"></script>
+  {%- endif -%}
+{%- endif -%}

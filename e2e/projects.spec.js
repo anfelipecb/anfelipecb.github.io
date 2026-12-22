@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const CARD_COUNT = 11;
+const CARD_COUNT = 13;
 
 test.describe('Projects page', () => {
   test('renders a single grid with all cards and no category sections', async ({ page }) => {
@@ -20,11 +20,29 @@ test.describe('Projects page', () => {
     await expect(items).toHaveCount(CARD_COUNT);
   });
 
-  test('Software Eng filter shows only Grove', async ({ page }) => {
+  test('Software Eng filter shows Grove and Nexo', async ({ page }) => {
     await page.goto('/projects/', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Software Eng', exact: true }).click();
     const visible = page.locator('.projects .grid-item:visible');
-    await expect(visible).toHaveCount(1);
-    await expect(visible.first()).toContainText('Grove');
+    await expect(visible).toHaveCount(2);
+    await expect(visible.filter({ hasText: 'Grove' })).toHaveCount(1);
+    await expect(visible.filter({ hasText: 'Nexo' })).toHaveCount(1);
+  });
+
+  test('Data Engineering filter shows the justice data infrastructure and climate pipeline', async ({ page }) => {
+    await page.goto('/projects/', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('button', { name: 'Data Engineering', exact: true }).click();
+    const visible = page.locator('.projects .grid-item:visible');
+    await expect(visible).toHaveCount(2);
+    await expect(visible.filter({ hasText: 'Justice System Data Infrastructure' })).toHaveCount(1);
+    await expect(visible.filter({ hasText: 'Heat, Households' })).toHaveCount(1);
+  });
+
+  test('private projects link to their detail pages and NYC draft is unpublished', async ({ page }) => {
+    await page.goto('/projects/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('a.project-card-main[href$="/projects/11_project/"]')).toHaveCount(1);
+    await expect(page.locator('a.project-card-main[href$="/projects/12_project/"]')).toHaveCount(1);
+    const res = await page.request.get('/projects/13_project/');
+    expect(res.status()).toBe(404);
   });
 });

@@ -3,7 +3,7 @@ layout: page
 title: Adversarial AI Committees for Competency Development
 description: Multi-agent feedback system matching adversarial AI personas to student thesis weaknesses, improving methodological reasoning by 4.15 points across 345 memos
 img: assets/img/Adversarial.png
-importance: 2
+importance: 6
 category: student-work
 github: anfelipecb/AI-Agents-Final-Project
 tags: [ai-agents, ml]

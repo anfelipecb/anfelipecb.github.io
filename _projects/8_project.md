@@ -3,7 +3,7 @@ layout: page
 title: Grove, an ADHD-Aware Goal & Task App
 description: Production full-stack TypeScript app with Next.js 14, Supabase/PostgreSQL, a Node.js worker, and an AI Coach that turns messy intentions into small, actionable tasks
 img: assets/img/Grove.png
-importance: 3
+importance: 5
 category: personal
 github: anfelipecb/Grove
 website: https://grove-azure-three.vercel.app/

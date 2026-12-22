@@ -3,11 +3,11 @@ layout: page
 title: Heat, Households, and Human Development
 description: Interactive data visualization exploring the relationship between rising temperatures and impacts on family life and child development
 img: assets/img/ClimateEffects.png
-importance: 5
+importance: 7
 category: work
 github: anfelipecb/climate-development
 website: https://anfelipecb.github.io/climate-development/
-tags: [research, geospatial, data-viz]
+tags: [research, geospatial, data-viz, data-eng]
 year: 2025
 related_publications: cuartas2025high
 ---

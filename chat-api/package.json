@@ -1,0 +1,18 @@
+{
+  "name": "anfelipecb-ask-me-api",
+  "private": true,
+  "type": "module",
+  "description": "Grounded 'Ask me anything' API for anfelipecb.github.io (Groq + BM25 retrieval + verification)",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build:kb": "node scripts/build-kb.mjs",
+    "check:kb": "node scripts/build-kb.mjs --check",
+    "dev": "npm run build:kb && node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "eval": "node scripts/eval.mjs",
+    "warm-cache": "node scripts/warm-cache.mjs"
+  }
+}

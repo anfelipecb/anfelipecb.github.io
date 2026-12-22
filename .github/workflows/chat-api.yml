@@ -1,0 +1,21 @@
+name: chat-api tests
+
+on:
+  push:
+    paths: ["chat-api/**", "_projects/**", ".github/workflows/chat-api.yml"]
+  pull_request:
+    paths: ["chat-api/**", "_projects/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chat-api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run check:kb
+      - run: npm test

@@ -37,9 +37,66 @@ social: true  # includes social icons at the bottom of the page
     border-radius: 8px;
   }
   
+  /* Golden-ratio type scale (phi = 1.618): 1rem body, sqrt(phi) section heading, phi tagline */
   .profile-content {
+    --phi: 1.618;
     flex: 1;
     text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .profile-content p {
+    font-size: 1rem;
+    line-height: 1.618;
+  }
+
+  .profile-meta {
+    font-size: 0.786rem !important; /* 1 / sqrt(phi) */
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .profile-tagline {
+    font-size: 1.618rem !important; /* phi */
+    line-height: 1.236 !important;
+    letter-spacing: -0.01em;
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+
+  /* Code-style highlights in the bio: very light translucent grey chip */
+  .profile-content code {
+    background-color: rgba(0, 0, 0, 0.055);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  html[data-theme='dark'] .profile-content code {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .profile-content a.code-link,
+  .profile-content a.code-link:hover {
+    text-decoration: none;
+  }
+
+  .profile-content a.code-link:hover code {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  html[data-theme='dark'] .profile-content a.code-link:hover code {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .profile-meta-sep {
+    font-style: normal;
+    margin: 0 0.15rem;
+  }
+
+  .expertise-heading {
+    font-size: 1.272rem; /* sqrt(phi) */
+    margin-bottom: 0.618rem;
   }
   
   .expertise-section {
@@ -132,8 +189,8 @@ social: true  # includes social icons at the bottom of the page
     .profile-image-container {
       width: 200px;
     }
-    .profile-content {
-      text-align: left;
+    .profile-tagline {
+      font-size: 1.272rem !important;
     }
     .expertise-tag {
       flex: 1 1 calc(50% - 0.375rem);
@@ -154,17 +211,17 @@ social: true  # includes social icons at the bottom of the page
       cache_bust=true %}
   </div>
   <div class="profile-content">
-    <p style="font-style: italic; font-size: smaller;"> 
-      In: Chicago, Illinois | 
+    <p class="profile-meta"> 
+      In: Brooklyn, New York <span class="profile-meta-sep">|</span>
       <a href="https://github.com/anfelipecb" style="color: inherit; text-decoration: none; font-style: normal; font-weight: bold;">
         <i class="fab fa-github"></i> GitHub
       </a>
     </p>
-    <p><em>Building ML Systems for Social Impact</em></p>
-    <p>Spatial data scientist and economist with 8+ years of experience building ML models, geospatial pipelines, and data infrastructure. MS in Computational Analysis & Public Policy from the <a href="https://capp.uchicago.edu/">University of Chicago</a> (2026), where I served as a Teaching Assistant for Machine Learning, Computer Science with Applications, and Data Science Clinic. I work across the full stack of data science: ensemble ML models for conflict prediction, multi-agent LLM systems for policy deliberation, satellite imagery pipelines, and interactive visualizations, all using <code>Python, PyTorch, SQL, AWS, and Google Cloud</code>. My research on climate impacts on child development has been published in peer-reviewed journals.</p>
+    <p class="profile-tagline">Building Data &amp; AI Systems for Social Impact</p>
+    <p>I'm a spatial data scientist and developer with 10+ years of experience building data pipelines, machine learning models, and the applications that put them to work. I'm currently a Data Scientist in the Office of the First Deputy Mayor of <a href="https://www.nyc.gov/" target="_blank" rel="noopener noreferrer">New York City</a>, where I help improve efficiency across City agencies and support the implementation of Executive Order 12 through rigorous data pipelines and decision tools. I also founded <a class="code-link" href="https://iteranova.vercel.app/" target="_blank" rel="noopener noreferrer"><code>Iteranova</code></a>, where I help organizations and small businesses reach their potential through data-informed decisions and iterative innovation. Before that, I built recidivism risk models at Colombia's Attorney General's Office, led analytics teams at the national education evaluation institute (ICFES), and built geospatial pipelines for the World Bank and the Inter-American Development Bank. I hold an MS in Computational Analysis &amp; Public Policy from the <a href="https://capp.uchicago.edu/">University of Chicago</a>, where I was a Teaching Assistant for Machine Learning, and I taught spatial data science in Python as a lecturer and Teaching Assistant at <a href="https://economia.uniandes.edu.co/" target="_blank" rel="noopener noreferrer">Universidad de los Andes</a>.</p>
     
     <div class="expertise-section">
-      <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Areas of Expertise</h3>
+      <h3 class="expertise-heading">Areas of Expertise</h3>
       <div class="expertise-tags-container" id="expertise-tags"></div>
       <div class="expertise-description" id="expertise-description"></div>
     </div>
@@ -176,23 +233,23 @@ social: true  # includes social icons at the bottom of the page
   const expertise = [
     {
       title: "Machine Learning & AI",
-      description: "Building ensemble ML models and multi-agent LLM systems using PyTorch and Anthropic/HuggingFace APIs. Experience spans conflict prediction with satellite imagery (92.3% accuracy), AI-augmented policy deliberation with Claude Opus/Haiku, and adversarial persona simulation with quantized open-source models."
+      description: "Risk models for pretrial decisions with XGBoost (AUC 0.77 to 0.89 at the Attorney General's Office, 0.79 on a sealed holdout in 2026), ensemble conflict prediction from satellite data (92.3% accuracy), and LLM features measured before they ship: Nexo's AI bias check flagged 89% of subtle bias that keyword rules missed, with 2% false alarms."
     },
     {
       title: "Spatial Data Science",
-      description: "Processing high-resolution satellite imagery, building geospatial data pipelines, and applying GIS/remote sensing to analyze climate impacts and urban development."
+      description: "Geospatial pipelines over 250+ GB of satellite and climate rasters across 20+ countries for the World Bank and IDB, linking imagery to household surveys for research published in peer-reviewed journals."
     },
     {
-      title: "Scalable Data Engineering",
-      description: "Designing end-to-end data pipelines with Python, SQL, AWS, and Google Cloud to process 250+ GB datasets and extract insights from unstructured data using LLMs."
+      title: "Data Engineering",
+      description: "Distributed data collection on Railway (Docker, Postgres work queues, up to 40 parallel workers) feeding Parquet and DuckDB analytics, plus AWS pipelines serving 20M+ student assessment records."
     },
     {
-      title: "Public Policy",
-      description: "Developing evidence-based solutions for criminal justice, education, and climate policy through statistical modeling, causal inference, and impact evaluation."
+      title: "Product & Deployment",
+      description: "Full-stack tools built with the people who use them: React and Supabase apps with a Chrome extension that connects to a legacy government system with no API, and City Hall data tools shipped through 17 releases after four rounds of leadership feedback."
     },
     {
-      title: "Teaching & Mentorship",
-      description: "Served as Teaching Assistant at University of Chicago for Machine Learning, Computer Science with Applications, and Data Science Clinic. Previously instructor of Spatial Analytics in Python & ArcGIS at Universidad de los Andes."
+      title: "Leadership & Teaching",
+      description: "Led analytics teams at ICFES; Teaching Assistant for Machine Learning and the Data Science Clinic at the University of Chicago; lecturer and Teaching Assistant in spatial data science with Python at Universidad de los Andes; founder of Agents4Good, a UChicago community on agentic AI."
     }
   ];
 

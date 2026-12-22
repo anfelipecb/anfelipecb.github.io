@@ -3,7 +3,7 @@ layout: page
 title: ML and Satellite Imagery for Conflict Prediction
 description: Ensemble ML pipeline (RF, NN, KNN) achieving 92.3% accuracy and 0.93 ROC AUC, predicting violent conflict across Africa from satellite, climate, and socioeconomic data
 img: assets/img/MLCaseConflict.webm
-importance: 0
+importance: 2
 category: student-work
 github: anfelipecb/conflict-prediction-ml
 website: https://climate-conflict-ml.vercel.app/

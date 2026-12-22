@@ -210,6 +210,17 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - chat-api
+  - e2e
+  - reports
+  - test-results
+  - playwright-report
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - purgecss.config.js
+  - projects.md
+  - .env
 keep_files:
   - CNAME
   - .nojekyll
@@ -389,8 +400,20 @@ bootstrap-table:
 imagesloaded:
   version: "4"
   integrity: "sha384-YnGSHPPWEUDKMHFPOVmNP7Xyfwx5G0CHet6IoNgiX6CbFZS8gCeIfEgB1MgPwjdI"
+# -----------------------------------------------------------------------------
+# "Ask me anything" assistant (chat-api/). The Groq key lives only in the API.
+# name: assistant's display name: Azul (Andres's cat) + AI.
+# endpoint: production URL of the deployed API; the widget is hidden while empty.
+# dev_endpoint: used by `jekyll serve` (JEKYLL_ENV=development).
+# -----------------------------------------------------------------------------
+ask_me:
+  enabled: true
+  name: Azul-I
+  endpoint: https://azul-i.vercel.app/api/chat
+  dev_endpoint: http://localhost:8787/api/chat
+
 d3:
-  version: "7"
+  version: "7.9.0"  # pin the exact version: a floating "7" breaks the SRI hash
   integrity: "sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"
 jquery:
   version: "3.6.0"

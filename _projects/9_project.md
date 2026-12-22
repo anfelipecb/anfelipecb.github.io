@@ -3,7 +3,7 @@ layout: page
 title: Agents4Good, UChicago Agentic AI Community
 description: Founded a student-led community for hands-on experimentation with agentic AI at UChicago, with lightning talks, shared workflows, and peer-driven sessions
 img: assets/img/Agents4Good.png
-importance: 10
+importance: 12
 category: personal
 website: https://agents4good-uchicago.vercel.app/
 tags: [ai-agents]

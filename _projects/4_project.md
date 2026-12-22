@@ -3,7 +3,7 @@ layout: page
 title: AI-Augmented Deliberative Committee
 description: Multi-agent deliberation system using Claude, with 7 expert jurors and 8 census-grounded community stakeholders evaluating Chicago urban policy proposals
 img: assets/img/AiCommittee.webm
-importance: 1
+importance: 3
 category: student-work
 github: anfelipecb/AI-Augmetnted-Deliberative-Committee
 website: https://ai-augmetnted-deliberative-committee-hpic.streamlit.app/

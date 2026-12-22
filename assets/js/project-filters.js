@@ -8,7 +8,8 @@
     'data-viz': '#4ECDC4',
     'devops': '#06B6D4',
     'research': '#AA96DA',
-    'software': '#F59E0B'
+    'software': '#F59E0B',
+    'data-eng': '#2563EB'
   };
 
   var tagDisplayNames = {
@@ -18,7 +19,8 @@
     'data-viz': 'Data Viz',
     'devops': 'DevOps',
     'research': 'Research',
-    'software': 'Software Eng'
+    'software': 'Software Eng',
+    'data-eng': 'Data Engineering'
   };
 
   function getTagColor(tag) { return tagColors[tag] || '#95A5A6'; }

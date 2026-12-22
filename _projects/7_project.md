@@ -3,7 +3,7 @@ layout: page
 title: DevOps Pipeline for Microservices Platform
 description: Production-grade CI/CD pipeline with Jenkins, Docker, Terraform, Kubernetes, and Prometheus/Grafana monitoring for a microservices e-commerce platform
 img: assets/img/FinalPrDevVOps.png
-importance: 9
+importance: 11
 category: student-work
 tags: [devops]
 year: 2025
