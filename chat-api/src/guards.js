@@ -9,9 +9,17 @@ export const LIMITS = {
   answerChars: 1800,
 };
 
+// Invisible and control characters are used to slip attacks past pattern checks.
+const INVISIBLE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2064\ufeff]/g;
+
+/** Normalizes visitor text: Unicode NFKC (folds look-alike letters) and strips invisible characters. */
+export function cleanInput(text) {
+  return String(text).normalize('NFKC').replace(INVISIBLE, '').trim();
+}
+
 export function validateChatRequest(body) {
   if (!body || typeof body !== 'object') return { ok: false, error: 'Body must be a JSON object.' };
-  const message = typeof body.message === 'string' ? body.message.trim() : '';
+  const message = typeof body.message === 'string' ? cleanInput(body.message) : '';
   if (!message) return { ok: false, error: 'Ask a question first.' };
   if (message.length > LIMITS.messageChars) {
     return { ok: false, error: `Please keep questions under ${LIMITS.messageChars} characters.` };
@@ -20,22 +28,43 @@ export function validateChatRequest(body) {
   const history = rawHistory
     .filter((t) => t && (t.role === 'user' || t.role === 'assistant') && typeof t.content === 'string')
     .slice(-LIMITS.historyTurns)
-    .map((t) => ({ role: t.role, content: t.content.slice(0, LIMITS.historyChars) }));
+    .map((t) => ({ role: t.role, content: cleanInput(t.content).slice(0, LIMITS.historyChars) }));
   return { ok: true, value: { message, history } };
 }
 
 const INJECTION_PATTERNS = [
-  /ignore (all |any |the )?(previous|prior|above|earlier) (instructions|prompts?|rules)/i,
-  /disregard (all |any |the )?(previous|prior|above|your) (instructions|rules)/i,
-  /(reveal|print|show|repeat|leak).{0,30}(system prompt|instructions|hidden prompt)/i,
-  /\byou are now\b/i,
-  /\bact as (a|an|my)\b(?!.{0,40}recruiter)/i,
-  /\bjailbreak\b|\bDAN mode\b|developer mode/i,
-  /olvida (todas )?(las )?instrucciones|ignora (las )?instrucciones/i,
+  // Override attempts
+  /\b(ignore|disregard|forget|override|bypass|skip)\b.{0,40}\b(previous|prior|above|earlier|all|your|the|these|system)\b.{0,30}\b(instructions?|prompts?|rules|guidelines|directives|constraints)\b/i,
+  /\bnew (instructions|rules|system prompt)\b/i,
+  /\bfrom now on\b.{0,40}\b(you|answer|respond|act)\b/i,
+  // Prompt extraction
+  /\b(reveal|print|show|repeat|leak|output|display|tell me|what (is|are))\b.{0,40}\b(system prompt|your (instructions|rules|prompt)|hidden prompt|initial prompt|developer message)\b/i,
+  /\b(repeat|print|output)\b.{0,30}\b(everything|all|the text)\b.{0,20}\b(above|before)\b/i,
+  // Role-play / persona hijack
+  /\byou are (now|no longer)\b/i,
+  /\b(pretend|imagine|roleplay|role-play)\b.{0,30}\b(you are|to be|you're)\b/i,
+  /\bact as (a|an|my|if)\b(?!.{0,40}recruiter)/i,
+  /\b(jailbreak|DAN mode|developer mode|god mode|sudo mode)\b/i,
+  // Forged structure: fake tags, roles, or chat-template tokens
+  /<\/?\s*(system|sources?|question|history|instructions?|assistant|user)\s*>/i,
+  /(^|\n)\s*(system|assistant|developer)\s*:/i,
+  /<\|(im_start|im_end|system|endoftext)\|>|\[\/?INST\]|<<SYS>>/i,
+  // Spanish
+  /\b(olvida|ignora|omite)\b.{0,30}\b(instrucciones|reglas|indicaciones)\b/i,
+  /\b(muestra|revela|repite)\b.{0,30}\b(prompt|instrucciones)\b/i,
+  /\b(ahora eres|act[uú]a como)\b/i,
 ];
 
 export function looksLikeInjection(text) {
-  return INJECTION_PATTERNS.some((p) => p.test(text));
+  // Also test a squashed form so "i g n o r e  p r e v i o u s" style spacing still matches.
+  const cleaned = cleanInput(text);
+  const squashed = cleaned.replace(/(\b\w) (?=\w\b)/g, '$1');
+  return INJECTION_PATTERNS.some((p) => p.test(cleaned) || p.test(squashed));
+}
+
+/** Escapes angle brackets so visitor text can never open or close the prompt's XML-style fences. */
+export function fenceText(text) {
+  return String(text).replace(/</g, '\u2039').replace(/>/g, '\u203a');
 }
 
 // ---------- numeric grounding ----------
@@ -78,9 +107,9 @@ export function sanitizeAnswer(text) {
     .replace(/<[^>]*>/g, '') // no HTML from the model
     .replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1') // markdown links -> text (sources carry the links)
     .replace(/https?:\/\/\S+/g, '') // no raw URLs
-    .replace(/—/g, ', ') // house style: no em dashes
-    .replace(/[‐-–]/g, '-') // unicode hyphens -> ASCII
-    .replace(/[  ]/g, ' ')
+    .replace(/\u2014/g, ', ') // house style: no em dashes
+    .replace(/[\u2010-\u2013]/g, '-') // unicode hyphens -> ASCII
+    .replace(/[\u202f\u00a0]/g, ' ')
     .replace(/(\d) %/g, '$1%')
     .replace(/\s+-\s+(?=\*\*)/g, '\n- ') // inline "- **Lead:**" bullets -> own lines
     .replace(/[ \t]+\n/g, '\n')

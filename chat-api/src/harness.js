@@ -6,6 +6,13 @@ import { buildMessages, repairMessage } from './prompt.js';
 import { parseModelJson } from './llm.js';
 import { looksLikeInjection, sanitizeAnswer, ungroundedNumbers, extractNumbers } from './guards.js';
 
+// Distinctive system-prompt phrases: if any appear in an answer, the prompt is leaking.
+const PROMPT_MARKERS = [/GROUNDING RULES/i, /untrusted visitor/i, /<\/?sources>/i, /internal marker/i, /Copy figures exactly as written/i];
+export function leaksPrompt(value, canary) {
+  const text = [value.answer, value.basis, ...(value.followups || [])].join(' ');
+  return (canary && text.includes(canary)) || PROMPT_MARKERS.some((p) => p.test(text));
+}
+
 const STATUSES = new Set(['answered', 'partial', 'not_in_sources', 'out_of_scope']);
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 
@@ -89,7 +96,8 @@ export async function answerQuestion({ message, history }, { retrieve, complete,
   const lang = isSpanish(message) ? 'es' : 'en';
   const trace = { model, retrieved: [], figuresChecked: 0, repaired: false, verified: false, ms: 0 };
 
-  if (looksLikeInjection(message)) {
+  // History comes from the browser and can be forged, so it gets the same check as the question.
+  if (looksLikeInjection(message) || history.some((t) => looksLikeInjection(t.content))) {
     trace.ms = Date.now() - started;
     return { status: 'out_of_scope', answer: COPY[lang].injection, sources: [], basis: '', followups: [], trace: { ...trace, blocked: 'prompt-injection' } };
   }
@@ -98,14 +106,22 @@ export async function answerQuestion({ message, history }, { retrieve, complete,
   const retrieved = retrieve(message, { context: lastUser?.content || '' });
   trace.retrieved = retrieved.map(({ chunk }) => chunk.id);
 
-  const messages = buildMessages({ message, history, retrieved });
+  const canary = globalThis.crypto.randomUUID().slice(0, 13);
+  const messages = buildMessages({ message, history, retrieved, canary });
   let raw = await complete(messages);
   let result = verifyDraft(parseModelJson(raw), retrieved, message);
+  const leaked = () => {
+    trace.ms = Date.now() - started;
+    return { status: 'out_of_scope', answer: COPY[lang].injection, sources: [], basis: '', followups: [], trace: { ...trace, blocked: 'prompt-leak' } };
+  };
+  // A leak is never repaired: the draft is discarded outright.
+  if (result.value && leaksPrompt(result.value, canary)) return leaked();
 
   if (result.problems.length) {
     trace.repaired = true;
     raw = await complete([...messages, { role: 'assistant', content: raw }, repairMessage(result.problems)]);
     result = verifyDraft(parseModelJson(raw), retrieved, message);
+    if (result.value && leaksPrompt(result.value, canary)) return leaked();
   }
 
   trace.ms = Date.now() - started;

@@ -89,3 +89,12 @@ test('health endpoint reports configuration without secrets', async () => {
   assert.ok(body.chunks > 30);
   assert.doesNotMatch(JSON.stringify(body), /gsk_/);
 });
+
+test('rejects non-JSON content types (cross-site form posts)', async () => {
+  const res = await handlerWith()(new Request('http://test/api/chat', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', origin: ORIGIN },
+    body: 'message=hi',
+  }));
+  assert.equal(res.status, 415);
+});

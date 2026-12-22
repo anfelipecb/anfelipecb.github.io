@@ -13,6 +13,7 @@
     "start": "node server.mjs",
     "test": "node --test test/",
     "eval": "node scripts/eval.mjs",
-    "warm-cache": "node scripts/warm-cache.mjs"
+    "warm-cache": "node scripts/warm-cache.mjs",
+    "stats": "node scripts/stats.mjs"
   }
 }

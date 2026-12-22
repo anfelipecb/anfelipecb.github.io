@@ -113,7 +113,7 @@
   send.innerHTML = SEND;
   form.append(input, send);
 
-  var foot = el('div', 'ask-me__foot', 'Retrieval + verification on Groq. Check the cited sources for detail.');
+  var foot = el('div', 'ask-me__foot', 'Answers are checked against cited sources. Questions are logged anonymously to improve answers.');
 
   panel.append(header, log, form, foot);
   root.append(panel, launcher);
